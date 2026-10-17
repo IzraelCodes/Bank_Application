@@ -1,7 +1,7 @@
 package ie.tus;
 
 public class registrationClass {
-	
+	// forgot to detail my commit
 	private final String customerId;
 	private final String firstName;
 	private final String lastName;
