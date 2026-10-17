@@ -12,5 +12,41 @@ public class registrationClass {
 		if(isBlank(firstName) || isBlank(lastName)) {
 			throw new IllegalArgumentException("First and last name are required!. ");
 		}
+		if(isBlank(email) || !email.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$")) {
+			throw new IllegalArgumentException("A valid email address is required!");
+		}
+		if(password == null || password.length() < 8) {
+			throw new IllegalArgumentException("Password must be at least 8 characters long!");
+		}
+		this.customerId = customerId;
+		this.firstName = firstName;
+		this.lastName =  lastName;
+		this.email = email.trim().toLowerCase();
+		this.password = password;
+		
+	}
+	private static boolean isBlank(String s) {
+		return s == null || s.trim().isEmpty();
+	}
+	
+	public String getCustomerId() {
+	return customerId; }
+	
+	public String getFirstName() {
+		return firstName;
+	}
+	public String getLastName() {
+		return lastName;
+	}
+	public String getEmail() {
+		return email;
+	}
+	public String getPassword() {
+		return password;
+	}
+	
+	@Override
+	public String toString() {
+		return customerId + ": " + firstName + " " + lastName + " " + " (" + email + ") ";
 	}
 }
