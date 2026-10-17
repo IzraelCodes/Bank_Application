@@ -10,6 +10,7 @@ public class RegistrationTest1 {
          System.out.println("Email stored as: " + customer.getEmail());
          System.out.println("");
          
+         //messing around w the error detectors
          registrationClass customer2 = new registrationClass("C0002", "izzy", "Smith", "Izzybob.com", "Password123");
          
 	}
