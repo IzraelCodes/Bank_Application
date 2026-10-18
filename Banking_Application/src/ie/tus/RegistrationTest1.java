@@ -18,6 +18,13 @@ public class RegistrationTest1 {
          System.out.println("Please use a real Email address");
          System.out.println("");
          
+         //2. Missing first name
          
+         registrationClass customer3 = new registrationClass("C0003", "", "Smith", "Izzy@Example.com", "password123");
+         System.out.println("Failure to register!: Missing first name");
+         System.out.println("Please enter a first name.");
+         System.out.println("");
+         
+         //Program stops before it reaches the 2. as the error exception basically crashes the code.
 	}
 }
