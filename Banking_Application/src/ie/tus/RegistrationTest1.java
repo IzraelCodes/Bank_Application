@@ -38,7 +38,17 @@ public class RegistrationTest1 {
          registrationClass customer4 = new registrationClass("C0004", "Izzy", "", "Izzy@Example.com", "password123");
          System.out.println("Failure to register!: missing surname");
          } catch(IllegalArgumentException e) {
-         System.out.println("Rejected missing surname." + e.getMessage());
+         System.out.println("Rejected missing surname. " + e.getMessage());
+         System.out.println("");
+         }
+         
+         //4. No password AKA NULL
+         try {
+        	 registrationClass customer5 = new registrationClass("C0005", "Izzy", "Smith", "Izzy@Example.com", "");
+        	 System.out.println("Failure to register!: Null password"); 
+         } catch(IllegalArgumentException e) {
+        	 System.out.println("Rejected missing password. " + e.getMessage());
+        	 System.out.println("");
          }
 	}
 }
