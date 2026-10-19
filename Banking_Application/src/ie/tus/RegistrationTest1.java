@@ -43,11 +43,22 @@ public class RegistrationTest1 {
          }
          
          //4. No password AKA NULL
+         
          try {
         	 registrationClass customer5 = new registrationClass("C0005", "Izzy", "Smith", "Izzy@Example.com", "");
         	 System.out.println("Failure to register!: Null password"); 
          } catch(IllegalArgumentException e) {
         	 System.out.println("Rejected missing password. " + e.getMessage());
+        	 System.out.println("");
+         }
+         
+         //5. Short password length 
+         
+         try {
+        	 registrationClass customer6 = new registrationClass("C0006", "Izzy", "Smith", "Izzy@Example.com", "Bap21");
+        	 System.out.println("Failure to register!: Password length to short");	 
+         } catch(IllegalArgumentException e) {
+        	 System.out.println("Rejected password length too short. " + e.getMessage());
         	 System.out.println("");
          }
 	}
