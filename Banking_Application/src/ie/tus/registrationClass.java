@@ -2,7 +2,7 @@ package ie.tus;
 
 public class registrationClass {
 	// forgot to detail my commit
-	private final String customerId;
+	private final String customerId; //Might make it randomised not to sure yet
 	private final String firstName;
 	private final String lastName;
 	private final String email;
