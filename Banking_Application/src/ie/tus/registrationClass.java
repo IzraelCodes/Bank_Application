@@ -1,7 +1,7 @@
 package ie.tus;
 
 public class registrationClass {
-	// forgot to detail my commit
+	// forgot to detail my commita
 	private final String customerId; //Might make it randomised not to sure yet
 	private final String firstName;
 	private final String lastName;
