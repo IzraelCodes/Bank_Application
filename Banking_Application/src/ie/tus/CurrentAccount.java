@@ -40,7 +40,20 @@ public class CurrentAccount {
 		return candidate;
 	}
 	
-	private static String buildIban(String accoundDigits) {
+	private static String buildIban(String accountDigits) {
+		String bban = BANKCODE + SORTCODE + accountDigits;
+		String rearranged = bban + COUNTRYCODE + "00"; //builds the IBAN in the IRISH format
+		StringBuilder digits = new StringBuilder();
+		for (char ch : rearranged.toCharArray()) {
+			if(Character.isLetter(ch)) {
+				digits.append(Character.getNumericValue(ch));
+			} else {
+				digits.append(ch);
+			}
+		}
+		int mod = new BigInteger(digits.toString()).mod(BigInteger.valueOf(97)).intValue();
+		int check = 98 - mod;
+		return String.format("%s%02d%s", COUNTRYCODE, check,bban);
 		
 	}
 	
