@@ -9,9 +9,39 @@ import java.util.Random;
 public class CurrentAccount {
 	private static final String COUNTRYCODE = "IE"; // 2 characters 
 	private static final String BANKCODE = "IZBK"; //4 characters 
-	private static final String SORTCODE = "9000001"; //6 characters together = 12, 12 left to complete IBAN 22 Standard
+	private static final String SORTCODE = "900001"; //6 characters together = 12, 12 left to complete IBAN 22 Standard
 	private static final Set<String> usedIbans = new HashSet<>(); // COULD VERY MUCH COULD implement saving addresses and stuff (WIP)
 	private static final Random random = new Random();
 	
-
+	private final registrationClass owner;
+	private final String iban;
+	private BigDecimal balance;
+	
+	public CurrentAccount(registrationClass owner, BigDecimal openingBalance) {
+	
+	
+	if(owner == null) {
+		throw new IllegalArgumentException("An account must belong to a registered user");
+	}
+	if(openingBalance == null || openingBalance.compareTo(BigDecimal.ZERO) < 0) {
+		throw new IllegalArgumentException("Opening balance cannot be Negative!");
+	}
+	
+	this.owner=owner;
+	this.iban = generateUniqueIban();
+	this.balance = openingBalance;
+}
+	private static String generateUniqueIban() {
+		String candidate;
+		do {
+			String accountDigits = String.format("%08d", random.nextInt(100_000_00));
+			candidate = buildIban(accountDigits);
+		} while(!usedIbans.add(candidate));
+		return candidate;
+	}
+	
+	private static String buildIban(String accoundDigits) {
+		
+	}
+	
 }
