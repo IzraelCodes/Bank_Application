@@ -5,7 +5,7 @@ public class Console {
 
 	
 	private static final Scanner UserInput = new Scanner(System.in);
-	private static final Bank bank = new bank();
+	private static final Bank bank = new Bank();
 	
 	public static void main(String[]args) {
 		System.out.println("=== Welcome to IZ Banking ===");
@@ -55,6 +55,47 @@ public class Console {
 		}
 	}
 	private static void login() {
+		System.out.println("\n--- Log in ---");
+		System.out.println("Email: ");
+		String email = UserInput.nextLine();
+		System.out.print("Password: ");
+		String password = UserInput.nextLine();
 		
+		try {
+			registrationClass customer = bank.login(email, password);
+			System.out.println("Welcome back, " + customer.getFirstName() + "!");
+			accountMenu(customer);
+		} catch (IllegalArgumentException e) {
+			System.out.println("Login failed: " + e.getMessage());
+		}
 	}
+	
+	 private static void accountMenu(registrationClass customer) {
+	        boolean loggedIn = true;
+	        
+	 while(loggedIn) {
+		 System.out.println("\n--- Account Menu ---");
+		 System.out.println("1. Open a current account");
+		 System.out.println("2. View my details and account");
+		 System.out.println("3. Log out");
+		 System.out.print("Choose an option: ");
+		 String choice = UserInput.nextLine().trim();
+		 
+		 switch(choice) {
+		 case "1":
+			 openAccount(customer);
+			 break;
+		 case "2":
+			 viewDetails(customer);
+			 break;
+		 case "3":
+			 loggedIn = false;
+			 System.out.println("Logged out.");
+			 break;
+			 default:
+				 System.out.println("Please enter 1, 2 or 3.");
+				 
+		 }
+	 }
+	 }
 }
