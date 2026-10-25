@@ -36,7 +36,23 @@ public class Console {
 	}
 	
 	private static void register() {
+		System.out.println("\n--- Register ---");
+		System.out.println("First name: ");
+		String firstName = UserInput.nextLine();
+		System.out.println("Last name: ");
+		String lastName = UserInput.nextLine();
+		System.out.println("Email: ");
+		String email = UserInput.nextLine();
+		System.out.println("Password (Min 8 Characters): ");
+		String password = UserInput.nextLine();
 		
+		try {
+			registrationClass customer = bank.register(firstName, lastName, email, password);
+			System.out.println("Registered succesfully!");
+			System.out.println("Your customer ID is: " + customer.getCustomerId());
+		} catch(IllegalArgumentException e) {
+			System.out.println("Registration failed" + e.getMessage());
+		}
 	}
 	private static void login() {
 		
