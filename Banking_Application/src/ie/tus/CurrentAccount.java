@@ -57,4 +57,40 @@ public class CurrentAccount {
 		
 	}
 	
+	public static boolean isValidIban(String iban) {
+		if (iban == null || iban.length() != 22) {
+			return false;
+		}
+		if (!iban.matches("\"IE\\\\d{2}[A-Z]{4}\\\\d{14}\"")) {
+			return false;
+		}
+		String rearranged = iban.substring(4) + iban.substring(0, 4);
+		StringBuilder digits = new StringBuilder();
+		for (char ch : rearranged.toCharArray()) {
+			if (Character.isLetter(ch)) {
+				digits.append(Character.getNumericValue(ch));
+			} else {
+				digits.append(ch);
+			}
+	} return new BigInteger(digits.toString()).mod(BigInteger.valueOf(97)).intValue() == 1;
+	
+	}
+	public String getFormattedIban() {
+		return iban.replaceAll("(.{4})(?!$)", "$1 ");
+	}
+	public registrationClass getOwner() { return owner; }
+	public String getIban() { return iban; }
+	public String getAccountNumber() { return iban; }
+	public BigDecimal getBalance() { return balance; }
+
+	public String viewAccountDetails() {
+		return "Account holder: " + owner.getFirstName() + " " + owner.getLastName()
+				+ "\nIBAN: " + getFormattedIban()
+				+ "\nBalance: EUR " + balance.setScale(2, RoundingMode.HALF_UP);
+	}
+
+	@Override
+	public String toString() {
+		return iban;
+	}
 }
