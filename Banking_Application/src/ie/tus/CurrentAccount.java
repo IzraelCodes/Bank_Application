@@ -80,7 +80,7 @@ public class CurrentAccount {
 	}
 	public registrationClass getOwner() { return owner; }
 	public String getIban() { return iban; }
-	public String getAccountNumber() { return iban; }
+	public String getAccountNumber() { return iban.substring(14); }
 	public BigDecimal getBalance() { return balance; }
 
 	public String viewAccountDetails() {
