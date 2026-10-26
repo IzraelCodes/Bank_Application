@@ -97,5 +97,18 @@ public class Console {
 				 
 		 }
 	 }
+ }
+	 
+	 private static void openAccount(registrationClass customer) {
+		 System.out.print("Opening balance (EUR): ");
+		 String cashInput = UserInput.nextLine().trim();
+		 
+		 try {
+			 BigDecimal openingBalance = new BigDecimal(cashInput);
+			 CurrentAccount account = customer.openCurrentAccount(openingBalance);
+		 }
+	 }
+	 private static void viewDetails(registrationClass customer) {
+		 
 	 }
 }

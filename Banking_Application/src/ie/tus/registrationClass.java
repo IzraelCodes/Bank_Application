@@ -1,5 +1,5 @@
 package ie.tus;
-
+import java.math.BigDecimal;
 public class registrationClass {
 	// forgot to detail my commita
 	private final String customerId; //Might make it randomised not to sure yet
@@ -7,6 +7,7 @@ public class registrationClass {
 	private final String lastName;
 	private final String email;
 	private final String password;
+	private CurrentAccount currentAccount;
 	
 	public registrationClass(String customerId, String firstName, String lastName, String email, String password) {
 		if(isBlank(firstName) || isBlank(lastName)) {
@@ -43,6 +44,18 @@ public class registrationClass {
 	}
 	public String getPassword() {
 		return password;
+	}
+	
+	public CurrentAccount openCurrentAccount(BigDecimal openingBalance) {
+		if(currentAccount != null) {
+			throw new IllegalArgumentException("Customer already has a current account!");
+		}
+		currentAccount = new CurrentAccount(this, openingBalance);
+		return currentAccount;
+	}
+	
+	public CurrentAccount getCurrentAccount() {
+		return currentAccount;
 	}
 	
 	@Override
