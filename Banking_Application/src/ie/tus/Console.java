@@ -119,6 +119,7 @@ public class Console {
 		 System.out.println("Name: " + customer.getFirstName() + " " + customer.getLastName());
 		 System.out.println("Email: " + customer.getEmail());
 		 
+		 
 		 System.out.println("\n--- Current Account ---");
 		 CurrentAccount account = customer.getCurrentAccount();
 		 if(account == null) {

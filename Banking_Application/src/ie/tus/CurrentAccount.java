@@ -85,6 +85,7 @@ public class CurrentAccount {
 
 	public String viewAccountDetails() {
 		return "Account holder: " + owner.getFirstName() + " " + owner.getLastName()
+				+ "\nAccount number: " + getAccountNumber()
 				+ "\nIBAN: " + getFormattedIban()
 				+ "\nBalance: EUR " + balance.setScale(2, RoundingMode.HALF_UP);
 	}
