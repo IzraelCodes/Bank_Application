@@ -106,9 +106,25 @@ public class Console {
 		 try {
 			 BigDecimal openingBalance = new BigDecimal(cashInput);
 			 CurrentAccount account = customer.openCurrentAccount(openingBalance);
+			 System.out.println("Account opened!");
+			 System.out.println(account.viewAccountDetails());
+		 } catch (IllegalArgumentException e) {
+			 System.out.println("Could not open account: " + e.getMessage());
 		 }
 	 }
+	 
 	 private static void viewDetails(registrationClass customer) {
+		 System.out.println("\n--- Customer Details---");
+		 System.out.println("Customer ID: " + customer.getCustomerId());
+		 System.out.println("Name: " + customer.getFirstName() + " " + customer.getLastName());
+		 System.out.println("Email: " + customer.getEmail());
 		 
+		 System.out.println("\n--- Current Account ---");
+		 CurrentAccount account = customer.getCurrentAccount();
+		 if(account == null) {
+			 System.out.println("You don't have an account yet. Choose option 1 to open one.");
+		 } else {
+			 System.out.println(account.viewAccountDetails());
+		 }
 	 }
 }
