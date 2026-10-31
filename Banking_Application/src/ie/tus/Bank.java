@@ -11,12 +11,13 @@ public class Bank {
 		if (customers.containsKey(key)) {
 			throw new IllegalArgumentException("An account with this email already exists!");
 		}
+		 //registration
 		registrationClass customer = new registrationClass(String.valueOf(nextId), firstName, lastName, key, password);
 		nextId++; // only moves if the con didn't throw
 		customers.put(customer.getEmail(), customer);
 		return customer;
 	}
-	
+		// Login
 	public registrationClass login(String email, String password) {
 		String key = (email == null)? "" : email.trim().toLowerCase();
 		registrationClass customer = customers.get(key);

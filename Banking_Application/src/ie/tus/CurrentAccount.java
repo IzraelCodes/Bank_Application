@@ -81,7 +81,17 @@ public class CurrentAccount {
 	public registrationClass getOwner() { return owner; }
 	public String getIban() { return iban; }
 	public String getAccountNumber() { return iban.substring(14); }
-	public BigDecimal getBalance() { return balance; }
+	public BigDecimal getBalance() {
+		return balance; }
+
+	void applyDeposit(BigDecimal amount) {
+	balance = balance.add(amount);
+	}
+
+ 	void applyWithdrawal(BigDecimal amount) {
+	balance = balance.subtract(amount);	
+	}
+
 
 	public String viewAccountDetails() {
 		return "Account holder: " + owner.getFirstName() + " " + owner.getLastName()

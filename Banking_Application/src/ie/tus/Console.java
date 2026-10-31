@@ -51,7 +51,7 @@ public class Console {
 			System.out.println("Registered succesfully!");
 			System.out.println("Your customer ID is: " + customer.getCustomerId());
 		} catch(IllegalArgumentException e) {
-			System.out.println("Registration failed" + e.getMessage());
+			System.out.println("Registration failed: " + e.getMessage());
 		}
 	}
 	private static void login() {
