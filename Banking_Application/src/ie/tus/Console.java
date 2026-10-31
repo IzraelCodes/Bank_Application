@@ -77,7 +77,9 @@ public class Console {
 		 System.out.println("\n--- Account Menu ---");
 		 System.out.println("1. Open a current account");
 		 System.out.println("2. View my details and account");
-		 System.out.println("3. Log out");
+		 System.out.println("3. Deposit money");
+		 System.out.println("4. Withdraw money");
+		 System.out.println("5. Log out");
 		 System.out.print("Choose an option: ");
 		 String choice = UserInput.nextLine().trim();
 		 
@@ -89,11 +91,17 @@ public class Console {
 			 viewDetails(customer);
 			 break;
 		 case "3":
+			 
+			 break;
+		 case "4":
+			 
+			 break;
+		 case "5":
 			 loggedIn = false;
 			 System.out.println("Logged out.");
 			 break;
 			 default:
-				 System.out.println("Please enter 1, 2 or 3.");
+				 System.out.println("Please enter 1, 2, 3, 4 and 5.");
 				 
 		 }
 	 }
