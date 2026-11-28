@@ -1,5 +1,6 @@
 package ie.tus;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Scanner;
 public class Console {
 
@@ -141,6 +142,11 @@ public class Console {
 		 CurrentAccount account = customer.getCurrentAccount();
 		 if(account == null) {
 			 System.out.print("You don't have an account yet. Choose option 1 to open one.");
+			 return;
 		 }
+		 System.out.println("Current balance: EUR "+ account.getBalance().setScale(2,RoundingMode.HALF_UP));
+		 System.out.print("Amount to deposit (EUR): ");
+		 String input = UserInput.nextLine().trim();
+		 
 	 }
 }
