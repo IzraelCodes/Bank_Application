@@ -91,17 +91,17 @@ public class Console {
 			 viewDetails(customer);
 			 break;
 		 case "3":
-			 
+			 depositMoney(customer);
 			 break;
 		 case "4":
-			 
+			 withdrawMoney(customer);
 			 break;
 		 case "5":
 			 loggedIn = false;
 			 System.out.println("Logged out.");
 			 break;
 			 default:
-				 System.out.println("Please enter 1, 2, 3, 4 and 5.");
+				 System.out.println("Please enter 1, 2, 3, 4 0r 5.");
 				 
 		 }
 	 }
@@ -134,6 +134,13 @@ public class Console {
 			 System.out.println("You don't have an account yet. Choose option 1 to open one.");
 		 } else {
 			 System.out.println(account.viewAccountDetails());
+		 }
+	 }
+	 
+	 private static void depositMoney(registrationClass customer) {
+		 CurrentAccount account = customer.getCurrentAccount();
+		 if(account == null) {
+			 System.out.print("You don't have an account yet. Choose option 1 to open one.");
 		 }
 	 }
 }
