@@ -148,5 +148,20 @@ public class Console {
 		 System.out.print("Amount to deposit (EUR): ");
 		 String input = UserInput.nextLine().trim();
 		 
+		 try {
+			 BigDecimal amount = new BigDecimal(input);
+			 BigDecimal newBalance = WithdrawDeposit.deposit(account, amount);
+			 
+			 System.out.println("Deposit successful!");
+			 System.out.println("New balance: EUR" + newBalance.setScale(2, RoundingMode.HALF_UP));
+		 }catch (NumberFormatException e) {
+			 System.out.println("This isn't a valid amount. Enter a number like 50 or 20.50");
+		 } catch (IllegalArgumentException e) {
+			 System.out.println("Deposit Failed: " + e.getMessage());
+		 }
+	 }
+	 
+	 private static void withdrawMoney(registrationClass customer) {
+		 
 	 }
 }
