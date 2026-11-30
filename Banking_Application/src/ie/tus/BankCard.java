@@ -17,4 +17,13 @@ public class BankCard {
 		this.owner=owner;
 		this.frozen = false;
 	}
+	
+public void freeze() {
+	if(frozen) {
+		throw new IllegalArgumentException("Your card is already frozen!");
+		
+	}
+	frozen = true;
+	}
+
 }
