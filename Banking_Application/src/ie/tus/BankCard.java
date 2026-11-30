@@ -30,6 +30,6 @@ public void unfreeze() {
 		throw new IllegalArgumentException("Your card isn't frozen");
 		
 	}
-	frozen = false;
+	frozen = false; // will re - emplement the card number I thought IBAN and card number were the same thing give or take COMPLETELY different
 }
 }
