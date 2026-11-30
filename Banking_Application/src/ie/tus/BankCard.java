@@ -6,10 +6,15 @@ import java.util.*;
 
 public class BankCard {
 
-	private static final Set<String> usedCardNumbers = new HashSet<>();
-	private static final Random random = new Random();
-	
+
 	private final registrationClass owner;
-	private final String cardNumber;
 	private boolean frozen; //States = false = active/ true = frozen
+	
+	public BankCard(registrationClass owner) {
+		if(owner == null) {
+			throw new IllegalArgumentException("A card must belong to a registered customer!");
+		}
+		this.owner=owner;
+		this.frozen = false;
+	}
 }
