@@ -165,6 +165,15 @@ public class Console {
 		 CurrentAccount account = customer.getCurrentAccount();
 		 if(account == null) {
 			 System.out.println("You don;t have an account yet. Choose option 1 to open one.");
-			 String input = UserInput.nextLine();		 }
+			 String input = UserInput.nextLine();	
+			 return;
 		 }
+		 System.out.println("Current balance: EUR " + account.getBalance().setScale(2, java.math.RoundingMode.HALF_UP));
+		 System.out.print("Amount to withdraw (EUR): ");
+		 String input = UserInput.nextLine().trim();
+		 
+	 try {
+		 BigDecimal amount = new BigDecimal(input);
+		 
+	 }
 }
