@@ -174,6 +174,13 @@ public class Console {
 		 
 	 try {
 		 BigDecimal amount = new BigDecimal(input);
-		 
+		 BigDecimal newBalance = WithdrawDeposit.withdraw(account, amount);
+		 System.out.println("Withdrawal successful!");
+		 System.out.println("New balance: EUR "+ newBalance.setScale(2, java.math.RoundingMode.HALF_UP));
+	 }catch(NumberFormatException e) {
+		 System.out.println("That isn't a valid amount. Enter a number like 20 or 50.10");
+	 }catch(IllegalArgumentException e) {
+		 System.out.println("Withdrawal failed: "+ e.getMessage());
+	 }
 	 }
 }
