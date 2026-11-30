@@ -25,5 +25,11 @@ public void freeze() {
 	}
 	frozen = true;
 	}
-
+public void unfreeze() {
+	if (!frozen) {
+		throw new IllegalArgumentException("Your card isn't frozen");
+		
+	}
+	frozen = false;
+}
 }
