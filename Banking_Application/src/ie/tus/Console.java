@@ -162,6 +162,9 @@ public class Console {
 	 }
 	 
 	 private static void withdrawMoney(registrationClass customer) {
-		 
-	 }
+		 CurrentAccount account = customer.getCurrentAccount();
+		 if(account == null) {
+			 System.out.println("You don;t have an account yet. Choose option 1 to open one.");
+			 String input = UserInput.nextLine();		 }
+		 }
 }
