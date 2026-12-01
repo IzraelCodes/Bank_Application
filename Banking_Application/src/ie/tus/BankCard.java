@@ -67,5 +67,7 @@ public void unfreeze() {
 public String getState() {
 	return frozen ? "FROZEN": "ACTIVE";
 }
-public String get
+public String getFormattedCardNumber() {
+	return cardNumber.replaceAll("(.{4})(?!$)", "$1 ");
+}
 }
