@@ -206,9 +206,24 @@ public class Console {
 	 private static void getCard(registrationClass customer) {
 		 try {
 			 BankCard card = customer.issueCard();
+			 System.out.println("Card issued");
+			 System.out.println("Your card number is: " + card.getFormattedCardNumber());
+			 System.out.println("Card state: " + card.getState());
+			 
+		 } catch (IllegalArgumentException e) {
+			 System.out.println("Could not issue card: " + e.getMessage());
 		 }
 	 }
 	 private static void viewCard(registrationClass customer) {
 		 BankCard card = customer.getCard();
+	 }
+	 private static void freezeCard(registrationClass customer) {
+		 
+	 }
+	 private static void unfreezeCard(registrationClass customer) {
+		 
+	 }
+	 private static void payWithCard(registrationClass customer) {
+		 
 	 }
 }
