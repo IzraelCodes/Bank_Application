@@ -103,6 +103,21 @@ public class Console {
 			 withdrawMoney(customer);
 			 break;
 		 case "5":
+		 	getCard(customer);
+		 	break;
+		 case"6":
+			 viewCard(customer);
+		 	break;
+		 case"7":
+			 freezeCard(customer);
+		 	break;
+		 case"8":
+			 unfreezeCard(customer);
+		 	break;
+		 case"9":
+			 payWithCard(customer);
+		 	break;
+		 case "10":
 			 loggedIn = false;
 			 System.out.println("Logged out.");
 			 break;
