@@ -8,6 +8,7 @@ public class registrationClass {
 	private final String email;
 	private final String password;
 	private CurrentAccount currentAccount;
+	private BankCard card;
 	
 	public registrationClass(String customerId, String firstName, String lastName, String email, String password) {
 		if(isBlank(firstName) || isBlank(lastName)) {
@@ -57,7 +58,19 @@ public class registrationClass {
 	public CurrentAccount getCurrentAccount() {
 		return currentAccount;
 	}
-	
+	public BankCard issueCard() {
+		if (currentAccount == null) {
+			throw new IllegalArgumentException("You need a live current account before getting a card!");
+		}
+		if (card != null) {
+			throw new IllegalArgumentException("You already have a card");
+		}
+		card = new BankCard(this);
+		return card;
+	}
+	public BankCard getCard() {
+		return card;
+	}
 	@Override
 	public String toString() {
 		return customerId + ": " + firstName + " " + lastName + " " + " (" + email + ") ";
