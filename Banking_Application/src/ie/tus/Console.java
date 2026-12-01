@@ -216,6 +216,12 @@ public class Console {
 	 }
 	 private static void viewCard(registrationClass customer) {
 		 BankCard card = customer.getCard();
+		 if(card == null) {
+			 System.out.println("You don't have a card yet. Choose option 5.");
+			 return;
+		 }
+		 System.out.println("\n--- My Card ---");
+		 System.out.println(card.viewCardDetails());
 	 }
 	 private static void freezeCard(registrationClass customer) {
 		 
