@@ -237,7 +237,18 @@ public class Console {
 		 }
 	 }
 	 private static void unfreezeCard(registrationClass customer) {
-		 
+		 BankCard card = customer.getCard();
+		 if(card == null) {
+			 System.out.println("You don't have a card yet. Choose option 5.");
+			 return;
+			 
+		 }
+		 try {
+			 card.unfreeze();
+			 System.out.println("Card unfrozen. Card state: " +card.getState()); 
+		 } catch (IllegalArgumentException e) {
+			 System.out.println("Could not unfreeze card: " + e.getMessage());
+		 }
 	 }
 	 private static void payWithCard(registrationClass customer) {
 		 
