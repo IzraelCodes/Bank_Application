@@ -74,6 +74,11 @@ public String getFormattedCardNumber() {
 public String getMaskedCardNumber() {
 	return "**** **** **** " + cardNumber.substring(12);
 }
+public void authorisePayment() {
+	if(frozen) {
+		throw new IllegalArgumentException("Your card is frozen. Unfreeze it to make payments.");
+	}
+}
 public String viewCardDetails() {
 	return "Card holder: " + owner.getFirstName() + " " + owner.getLastName() +
 			"\nCard number: " + getMaskedCardNumber() + 

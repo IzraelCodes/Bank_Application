@@ -251,6 +251,25 @@ public class Console {
 		 }
 	 }
 	 private static void payWithCard(registrationClass customer) {
+		 BankCard card = customer.getCard();
+		 CurrentAccount account = customer.getCurrentAccount();
+		 if(card == null || account == null) {
+			 System.out.println("You need an account and a card first.");
+			 return;
+		 }
+		 System.out.print("Payment amount (EUR): ");
+		 String input = UserInput.nextLine().trim();
 		 
+		 try {
+			 BigDecimal amount = new BigDecimal(input);
+			 card.authorisePayment();
+			 BigDecimal newBalance = WithdrawDeposit.withdraw(account, amount);
+			 System.out.println("Payment successful!");
+			 System.out.println("New balance: EUR " + newBalance.setScale(2, RoundingMode.HALF_UP));
+		 }catch(NumberFormatException e) {
+			 System.out.println("That isn't a valid amount. Enter a number like 50 or 20.50");
+		 }catch (IllegalArgumentException e) {
+			 System.out.println("Payment declined: " + e.getMessage());
+		 }
 	 }
 }
