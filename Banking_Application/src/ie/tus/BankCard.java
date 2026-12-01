@@ -74,4 +74,11 @@ public String getFormattedCardNumber() {
 public String getMaskedCardNumber() {
 	return "**** **** **** " + cardNumber.substring(12);
 }
+public String viewCardDetails() {
+	return "Card holder: " + owner.getFirstName() + " " + owner.getLastName() +
+			"\nCard number: " + getMaskedCardNumber() + 
+			"\nCard state: " + getState();
+}
+public String getCardNumber() {return cardNumber;}
+public registrationClass getOwner() {return owner;}
 }
