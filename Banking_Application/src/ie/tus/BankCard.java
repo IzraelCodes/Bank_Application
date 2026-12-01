@@ -69,5 +69,9 @@ public String getState() {
 }
 public String getFormattedCardNumber() {
 	return cardNumber.replaceAll("(.{4})(?!$)", "$1 ");
+	
+}
+public String getMaskedCardNumber() {
+	return "**** **** **** " + cardNumber.substring(12);
 }
 }
