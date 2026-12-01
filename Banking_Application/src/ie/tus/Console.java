@@ -122,7 +122,7 @@ public class Console {
 			 System.out.println("Logged out.");
 			 break;
 			 default:
-				 System.out.println("Please enter 1, 2, 3, 4 0r 5.");
+				 System.out.println("Please enter a number from 1 - 10.");
 				 
 		 }
 	 }
@@ -202,5 +202,13 @@ public class Console {
 	 }catch(IllegalArgumentException e) {
 		 System.out.println("Withdrawal failed: "+ e.getMessage());
 	 }
+	 }
+	 private static void getCard(registrationClass customer) {
+		 try {
+			 BankCard card = customer.issueCard();
+		 }
+	 }
+	 private static void viewCard(registrationClass customer) {
+		 BankCard card = customer.getCard();
 	 }
 }
