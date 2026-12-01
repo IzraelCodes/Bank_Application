@@ -64,4 +64,8 @@ public void unfreeze() {
 	}
 	frozen = false; // will re - emplement the card number I thought IBAN and card number were the same thing give or take COMPLETELY different
 }
+public String getState() {
+	return frozen ? "FROZEN": "ACTIVE";
+}
+public String get
 }
