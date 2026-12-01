@@ -28,10 +28,27 @@ public class BankCard {
 			for(int i = 0; i < 14; i++) {
 				sb.append(random.nextInt(10));
 			}
-			sb.append(LuhnCheckDigit(sb.toString()));
+			sb.append(luhnCheckDigit(sb.toString()));
 			candidate = sb.toString();
 		}while(!usedCardNumbers.add(candidate));
 		return candidate;
+	}
+	
+	private static int luhnCheckDigit(String partial) {
+		int sum = 0;
+		boolean doubleIt = true;
+		for(int i = partial.length()- 1; i>= 0; i--) {
+			int digit = partial.charAt(i)- '0';
+			if(doubleIt) {
+				digit*= 2;
+				if(digit > 9) {
+					digit-= 9;
+				}
+			}
+			sum += digit;
+			doubleIt = !doubleIt;
+		}
+		return (10 - (sum % 10))% 10;
 	}
 public void freeze() {
 	if(frozen) {
