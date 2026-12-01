@@ -21,7 +21,18 @@ public class BankCard {
 		this.cardNumber = generateUniqueCardNumber();
 		this.frozen = false;
 	}
-	
+	private static String generateUniqueCardNumber() {
+		String candidate;
+		do {
+			StringBuilder sb = new StringBuilder("4");
+			for(int i = 0; i < 14; i++) {
+				sb.append(random.nextInt(10));
+			}
+			sb.append(LuhnCheckDigit(sb.toString()));
+			candidate = sb.toString();
+		}while(!usedCardNumbers.add(candidate));
+		return candidate;
+	}
 public void freeze() {
 	if(frozen) {
 		throw new IllegalArgumentException("Your card is already frozen!");
