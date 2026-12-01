@@ -80,7 +80,12 @@ public class Console {
 		 System.out.println("2. View my details and account");
 		 System.out.println("3. Deposit money");
 		 System.out.println("4. Withdraw money");
-		 System.out.println("5. Log out");
+		 System.out.println("5. Get a card");
+		 System.out.println("6. View my card");
+		 System.out.println("7. Freeze card");
+		 System.out.println("8. Unfreeze card");
+		 System.out.println("9. Pay with card");
+		 System.out.println("10. Loug out");
 		 System.out.print("Choose an option: ");
 		 String choice = UserInput.nextLine().trim();
 		 
