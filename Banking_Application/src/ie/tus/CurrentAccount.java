@@ -90,7 +90,7 @@ public class CurrentAccount {
 
 	void applyDeposit(BigDecimal amount) {
 	balance = balance.add(amount);
-	transactions.add(new Transaction(amount));
+	transactions.add(new Transaction(Transaction.DEPOSIT,amount));
 	}
 
  	void applyWithdrawal(BigDecimal amount) {
