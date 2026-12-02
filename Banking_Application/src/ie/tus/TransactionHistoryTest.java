@@ -23,7 +23,7 @@ class TransactionHistoryTest {
 	
 	// -- Check the history --
 	//MY ACCEPTANCE CRITERIA ARE AS LISTED
-	//ACCEPT 1. Deposits and withdrawals appear in the history
+	//ACCEPT 1. Deposits and wisthdrawals appear in the history
 	@Test
 	void newAccountHasNoTransactions() {
 		assertsEquals(0, account.getTransactionHistory().size());
