@@ -85,7 +85,8 @@ public class Console {
 		 System.out.println("7. Freeze card");
 		 System.out.println("8. Unfreeze card");
 		 System.out.println("9. Pay with card");
-		 System.out.println("10. Log out");
+		 System.out.println("10. View History");
+		 System.out.println("11. Log Out");
 		 System.out.print("Choose an option: ");
 		 String choice = UserInput.nextLine().trim();
 		 
@@ -117,7 +118,10 @@ public class Console {
 		 case"9":
 			 payWithCard(customer);
 		 	break;
-		 case "10":
+		 case"10":
+			viewHistory(customer);
+		 	break;
+		 case "11":
 			 loggedIn = false;
 			 System.out.println("Logged out.");
 			 break;
