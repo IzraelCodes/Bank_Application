@@ -88,10 +88,19 @@ public class CurrentAccount {
 	public BigDecimal getBalance() {
 		return balance; }
 	public BigDecimal getTotalAdded() {
-		return BigDecimal.ZERO;
+		return totalOfType(Transaction.DEPOSIT);
 	}
 	public BigDecimal getTotalSpent() {
-		return BigDecimal.ZERO;
+		return totalOfType(Transaction.WITHDRAWAL);
+	}
+	private BigDecimal totalOfType(String type) {
+		BigDecimal total = BigDecimal.ZERO;
+		for(Transaction t : transactions) {
+			if(t.getType().equals(type)) {
+				total = total.add(t.getAmount());
+			}
+		}
+		return total;
 	}
 
 	void applyDeposit(BigDecimal amount) {
