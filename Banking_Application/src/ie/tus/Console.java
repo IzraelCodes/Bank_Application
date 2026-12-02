@@ -126,7 +126,7 @@ public class Console {
 			 System.out.println("Logged out.");
 			 break;
 			 default:
-				 System.out.println("Please enter a number from 1 - 10.");
+				 System.out.println("Please enter a number from 1 - 11.");
 				 
 		 }
 	 }
@@ -275,5 +275,24 @@ public class Console {
 		 }catch (IllegalArgumentException e) {
 			 System.out.println("Payment declined: " + e.getMessage());
 		 }
+	 }
+	 private static void viewHistory(registrationClass customer) {
+		 CurrentAccount account = customer.getCurrentAccount();
+		 if(account == null) {
+			 System.out.println("You don't have an account yet. Choose option 1 to open one.");
+			 return;
+		 }
+		 System.out.println("\n --- Transaction History ---");
+		 if(account.getTransactionHistory().isEmpty()) {
+			 System.out.println("No transactions yet");
+			 return;
+			 
+		 }
+		 for(Transaction t : account.getTransactionHistory()) {
+			 System.out.println(t.getType()+ ": EUR " + t.getAmount());
+			
+		 }
+		 System.out.println("Total added: EUR " + account.getTotalAdded());
+		 System.out.println("Total spent: EUR " +account.getTotalSpent());
 	 }
 }
