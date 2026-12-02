@@ -17,7 +17,7 @@ class TransactionHistoryTest {
 	@BeforeEach
 	void setUp() {
 		customer = new registrationClass("10000001", "Izzy", "Smith", "Izzy@example.com","password123");
-		account = customer.openCurrentAccount(new BigDecimal("100.00"));
+		account = customer.openCurrentAccount(BigDecimal.ZERO);
 	}
 	
 	// -- Check the history --
