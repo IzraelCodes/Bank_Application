@@ -44,6 +44,10 @@ class TransactionHistoryTest {
 	}
 	@Test
 	void totalIsShowAddedAndSpent() {
+		WithdrawDeposit.deposit(account, new BigDecimal("100"));
+		WithdrawDeposit.withdraw(account, new BigDecimal("30"));
+		assertEquals(new BigDecimal("100,00"), account.getTotalAdded());
+		assertEquals(new BigDecimal("30.00"), account.getTotalSpent());
 		
 	}
 	
