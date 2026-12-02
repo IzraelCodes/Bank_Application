@@ -17,7 +17,7 @@ class TransactionHistoryTest {
 	@BeforeEach
 	void setUp() {
 		customer = new registrationClass("10000001", "Izzy", "Smith", "Izzy@example.com","password123");
-		account = customer.openCurrentAccount(BigDecimal.ZERO);
+		account = customer.openCurrentAccount(new BigDecimal("100.00"));
 	}
 	
 	// -- Check the history --
@@ -55,10 +55,7 @@ class TransactionHistoryTest {
 	assertThrows(IllegalArgumentException.class,() -> WithdrawDeposit.withdraw(account, new BigDecimal("10")));
 	assertEquals(0, account.getTransactionHistory().size());
 	}
-	@Test
-	void historyCannotBeChanged(){
-		
-	}
+	
 	
 
 }
