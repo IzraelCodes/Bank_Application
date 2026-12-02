@@ -29,7 +29,10 @@ class TransactionHistoryTest {
 	}
 	@Test
 	void depositIsRecorded() {
-
+		WithdrawDeposit.deposit(account, new BigDecimal("50"));
+		assertEquals(1, account.getTransactionHistory().size());
+		assertEquals(new BigDecimal("50.00"), account.getTransactionHistory().get(0).getAmount());
+		
 	}
 	
 
