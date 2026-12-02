@@ -94,7 +94,7 @@ public class CurrentAccount {
 	}
 
  	void applyWithdrawal(BigDecimal amount) {
-	balance = balance.subtract(amount);	
+	balance = balance.subtract(amount);	//
 	}
 
 
