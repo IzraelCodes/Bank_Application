@@ -52,10 +52,11 @@ class TransactionHistoryTest {
 	}
 	@Test
 	void failedWithdrawalIsNotRecord() {
-		
+	assertThrows(IllegalArgumentException.class,() -> WithdrawDeposit.withdraw(account, new BigDecimal("10")));
+	assertEquals(0, account.getTransactionHistory().size());
 	}
 	@Test
-	historyCannotBeChanged(){
+	void historyCannotBeChanged(){
 		
 	}
 	
