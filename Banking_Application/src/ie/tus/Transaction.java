@@ -18,3 +18,4 @@ public class Transaction {
 		return type;
 	}
 }
+//
