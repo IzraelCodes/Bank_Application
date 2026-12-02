@@ -85,7 +85,7 @@ public class Console {
 		 System.out.println("7. Freeze card");
 		 System.out.println("8. Unfreeze card");
 		 System.out.println("9. Pay with card");
-		 System.out.println("10. Loug out");
+		 System.out.println("10. Log out");
 		 System.out.print("Choose an option: ");
 		 String choice = UserInput.nextLine().trim();
 		 
@@ -184,7 +184,7 @@ public class Console {
 	 private static void withdrawMoney(registrationClass customer) {
 		 CurrentAccount account = customer.getCurrentAccount();
 		 if(account == null) {
-			 System.out.println("You don;t have an account yet. Choose option 1 to open one.");
+			 System.out.println("You don't have an account yet. Choose option 1 to open one.");
 			 String input = UserInput.nextLine();	
 			 return;
 		 }
