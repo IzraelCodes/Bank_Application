@@ -1,5 +1,6 @@
 package ie.tus;
 import java.math.BigDecimal;
+import java.util.*;
 import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.util.HashSet;
@@ -16,7 +17,7 @@ public class CurrentAccount {
 	private final registrationClass owner;
 	private final String iban;
 	private BigDecimal balance;
-	
+	private final List<Transaction> transactions = new ArrayList<>();
 	public CurrentAccount(registrationClass owner, BigDecimal openingBalance) {
 	
 	
@@ -81,6 +82,9 @@ public class CurrentAccount {
 	public registrationClass getOwner() { return owner; }
 	public String getIban() { return iban; }
 	public String getAccountNumber() { return iban.substring(14); }
+	public List<Transaction> getTransactionHistory(){
+		return transactions;
+	}
 	public BigDecimal getBalance() {
 		return balance; }
 

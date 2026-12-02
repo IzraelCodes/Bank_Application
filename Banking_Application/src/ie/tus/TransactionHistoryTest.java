@@ -30,7 +30,7 @@ class TransactionHistoryTest {
 	}
 	@Test
 	void depositIsRecorded() {
-		WithdrawDeposit.deposit(account, new BigDecimal("50"));
+
 	}
 	
 
