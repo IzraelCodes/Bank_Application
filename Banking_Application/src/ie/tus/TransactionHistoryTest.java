@@ -1,14 +1,13 @@
 package ie.tus;
 
+
 import static org.junit.jupiter.api.Assertions.*;
-import java.lang.*;
-import java.time.*;
-import java.util.*;
-import java.math.*;
 
-import org.junit.*;
+import java.math.BigDecimal;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 
 class TransactionHistoryTest {
 
@@ -26,7 +25,7 @@ class TransactionHistoryTest {
 	//ACCEPT 1. Deposits and wisthdrawals appear in the history
 	@Test
 	void newAccountHasNoTransactions() {
-		assertsEquals(0, account.getTransactionHistory().size());
+		assertEquals(0, account.getTransactionHistory().size());
 	}
 	@Test
 	void depositIsRecorded() {
