@@ -50,6 +50,10 @@ class TransactionHistoryTest {
 		assertEquals(new BigDecimal("30.00"), account.getTotalSpent());
 		
 	}
+	@Test
+	void failedWithdrawalIsNotRecord() {
+		
+	}
 	
 
 }
