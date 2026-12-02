@@ -24,7 +24,11 @@ class TransactionHistoryTest {
 	// -- Check the history --
 	@Test
 	void openingBalanceIsRecordedAsFirstTransaction() {
-		
+		List<Transaction> history = account.getTransactionHistory();
+		assertEquals(1, history.size());
+		assertsEquals(Transaction.DEPOSIT, history.get(0).getType());
+		assertsEquals(new BigDecimal("100.00"), history.get(0).getAmount());
+		assertsEquals("Opening balance", history.get(0).getDescription());
 	}
 
 }
