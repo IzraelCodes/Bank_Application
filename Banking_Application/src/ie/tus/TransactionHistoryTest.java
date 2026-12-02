@@ -54,6 +54,10 @@ class TransactionHistoryTest {
 	void failedWithdrawalIsNotRecord() {
 		
 	}
+	@Test
+	historyCannotBeChanged(){
+		
+	}
 	
 
 }
