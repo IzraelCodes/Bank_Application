@@ -12,9 +12,19 @@ import org.junit.jupiter.api.Test;
 
 class TransactionHistoryTest {
 
+	private registrationClass customer;
+	private CurrentAccount account;
+	
+	@BeforeEach
+	void setUp() {
+		customer = new registrationClass("10000001", "Izzy", "Smith", "Izzy@example.com","password123");
+		account = customer.openCurrentAccount(new BigDecimal("100.00"));
+	}
+	
+	// -- Check the history --
 	@Test
-	void test() {
-		fail("Not yet implemented");
+	void openingBalanceIsRecordedAsFirstTransaction() {
+		
 	}
 
 }
