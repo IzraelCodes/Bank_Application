@@ -87,6 +87,12 @@ public class CurrentAccount {
 	}
 	public BigDecimal getBalance() {
 		return balance; }
+	public BigDecimal getTotalAdded() {
+		return BigDecimal.ZERO;
+	}
+	public BigDecimal getTotalSpent() {
+		return BigDecimal.ZERO;
+	}
 
 	void applyDeposit(BigDecimal amount) {
 	balance = balance.add(amount);
