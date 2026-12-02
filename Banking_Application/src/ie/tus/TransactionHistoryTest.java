@@ -39,7 +39,7 @@ class TransactionHistoryTest {
 		WithdrawDeposit.deposit(account, new BigDecimal("100"));
 		WithdrawDeposit.withdraw(account, new BigDecimal("30"));
 		assertEquals(2, account.getTransactionHistory().size());
-		assertsEquals("WITHDRAWAL", account.getTransactionHistory().get(1).getType());
+		assertEquals("WITHDRAWAL", account.getTransactionHistory().get(1).getType());
 	}
 	
 
