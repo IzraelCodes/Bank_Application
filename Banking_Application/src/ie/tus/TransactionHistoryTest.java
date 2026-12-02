@@ -34,6 +34,13 @@ class TransactionHistoryTest {
 		assertEquals(new BigDecimal("50.00"), account.getTransactionHistory().get(0).getAmount());
 		
 	}
+	@Test
+	void withdrawalIsRecorded() {
+		WithdrawDeposit.deposit(account, new BigDecimal("100"));
+		WithdrawDeposit.withdraw(account, new BigDecimal("30"));
+		assertEquals(2, account.getTransactionHistory().size());
+		assertsEquals("WITHDRAWAL", account.getTransactionHistory().get(1).getType());
+	}
 	
 
 }
